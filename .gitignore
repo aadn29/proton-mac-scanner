@@ -1,0 +1,17 @@
+# Résultats de diagnostic
+ProtonDiagnostic_Report_*
+case_summary.json
+*.zip
+proton_mac_SCAN_*/
+
+# Données sensibles
+copies_fichiers/
+*.key
+*.private
+
+# Logs
+*.log
+scan_live.log
+
+# Système
+.DS_Store

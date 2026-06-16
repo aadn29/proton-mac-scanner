@@ -1,0 +1,42 @@
+name: Proton Mac Diagnostic - CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint proton-scan.sh
+        run: bash -n agents/scan_engine/proton-scan.sh
+      - name: Lint setup_mac.command
+        run: bash -n setup_mac.command
+
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for hardcoded secrets
+        run: |
+          ! grep -ri "password=.*[^${}]" agents/ --include="*.sh" 2>/dev/null
+          ! grep -ri "api_key.*=" agents/ --include="*.sh" 2>/dev/null
+          echo "Security check passed"
+
+  structure-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repo structure
+        run: |
+          test -f agents/scan_engine/proton-scan.sh
+          test -f setup_mac.command
+          test -f README.md
+          test -f LICENSE
+          test -f .gitignore
+          test -f docs/SECURITY.md
+          test -f docs/LEGAL.md
+          echo "All required files present"
